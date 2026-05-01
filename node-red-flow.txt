@@ -1,0 +1,516 @@
+[
+    {
+        "id": "8941ac5257a40e07",
+        "type": "tab",
+        "label": "Flux - API go",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7a493f4896962916",
+        "type": "victron-input-battery",
+        "z": "8941ac5257a40e07",
+        "service": "com.victronenergy.battery/512",
+        "path": "/Soc",
+        "serviceObj": {
+            "service": "com.victronenergy.battery/512",
+            "name": "Pylontech battery"
+        },
+        "pathObj": {
+            "path": "/Soc",
+            "type": "float",
+            "name": "State of charge (%)"
+        },
+        "name": "Current SoC",
+        "onlyChanges": true,
+        "roundValues": "0",
+        "x": 170,
+        "y": 440,
+        "wires": [
+            [
+                "add3c44531719c46"
+            ]
+        ]
+    },
+    {
+        "id": "add3c44531719c46",
+        "type": "change",
+        "z": "8941ac5257a40e07",
+        "name": "Save to flow.currentSoc",
+        "rules": [
+            {
+                "t": "set",
+                "p": "currentSoc",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 390,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b275dd630d366ff9",
+        "type": "inject",
+        "z": "8941ac5257a40e07",
+        "name": "Trigger (Every 15m)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "900",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 200,
+        "y": 540,
+        "wires": [
+            [
+                "9334e0836644fbae"
+            ]
+        ]
+    },
+    {
+        "id": "9334e0836644fbae",
+        "type": "function",
+        "z": "8941ac5257a40e07",
+        "name": "Generate GCP JWT",
+        "func": "const privateKey = '-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCyGtHZ01r2T/Kx\\niefws3alUnEG7q8g0epRDAiCLj34rAIq3F5GSKygC715hepVaBdJCKJX8bn+ut3+\\nLy9ch8Ht7Iu3iqc9iQvBXJOfwA3wRUjp2aQ0tkgLAJyrpNGQeKAFclgj8JdBHp6v\\nJfWS1SFROXpiJFrI50mieP1+radgi8IjIRxfxwanXIZsqtRSQnh/DVBs2xWi/8aC\\n3lEyAM2wKMES+C0HiO3eHU9xXRaBGvhHNThniZ36E16PunrJKImZVCGvSDZnHjh5\\nlW5uYr2cAwUTzY2q63mHS/LTEdlevhDgqtS9MhlXVwJ4aYcZlAgq4NnOlDtr6jp0\\nu9wI04fzAgMBAAECggEAVLOTjFvLPSvNWCilISBAMyRvc2QM7ndWT8AAxeR2/W3U\\nRAz0WsmSKzUaIZKR3Jc5x7Zu+pMPqPi2vX00MXWwwVWHJr0uhwHHkOhVnpooJtXU\\ndL5YLOdpgK4EVE74iRQMyjpUd5ciX8pPni1XykJI64eBz+3JLRVtu/J9YAL3AF76\\nyyiUq0ggLZUyGt+1cv9zZ33CEsqeBqVDGkSwmNZTQy1FVRzHteUaroEiokbjq+TV\\n2k6bMyB5rZuCioiNwRmMEVEOaEmifwZZrSbtpscx8jfsuEzCAxYgxqRFA1eCg+e6\\nB7Rkk8nEIHseVUEjoZPAu4RgRQcicCn3rYni1AZ2FQKBgQDsRqFVSSRih5yhCPMA\\nEpcxFSSsYQhi0SeKf8ST12wLM/3bSVG3VZAmcSS95WDwhjJizHGXkKJyMd6ch/r9\\nv9NsGa+z6Bjvs6vEKp9DPbBJkrOUunF1FpxpbLpDvBjOSQbaGdNluyIpbwbmQfVt\\nLasKXpxgy+qGtL5RGQgH7pRiVwKBgQDA+QjVJ8244vHZopqEEr/ORlA8QOkeiCQS\\nzLk64AiXpYPV1nI8B5OKZah/De73QAjrTZwaniQSrzj9qUgZpDLy8+0wGlClYxLG\\njEWTfGMvbZzeqT37ae/5ZiFn3SX3EZtaizTrYd0k+E6bzymdzHTvALtCwGhz3Ka+\\nkJs0eoAdxQKBgQDVBMDDsZPaOUWfcgATmq8xE0zjFQCIhuVNWvASEnBYkWFX6PyB\\ne+Tgo7Vqd3k0oOigZo4rBb1Pk2KOYZKKX/3vQiFE5AZHZgeAbqTz7JQZYOgDOSy9\\nUctmyR4Nn3IF2ZUR4aLT3ylnja/8vI7XBgtk5/O42V/yXtYPK7Av5otlNQKBgCsT\\nK+KQyP4dQoknH8Cdgs0jquNYRfE3yH2dzzcSLTjUjHIeNU+rDUcWXB9IV/A/Df6g\\nS1kxtbGqBVmyANMgcPMEegyDwz63t8g0JY+/c1Bx8lNNifVl91g/cPODTOcyue/j\\nJQPpy3hmKP3kp1B/BBcZnbNPycEbHulo1AxJz/FVAoGBAMS7omCp14ISwFKkKj+G\\n0yiA87G6IeqlrNiuM594FIeemyEioZdc2nTxygHt1CSLzT/BpFcG1X2O/Kr61onS\\nrTwM5ZlUIlBB87DNxWUgMNLib/waf6NGH5ruAXNK/Zhu49Iwc/T3VOIQXsn4+AAY\\nhGRMeNcd4gZH0+7LEZjSazVd\\n-----END PRIVATE KEY-----\\n';\nconst payload = {\n    iss: 'node-red-sa@vrm-solar-optimization.iam.gserviceaccount.com',\n    sub: 'node-red-sa@vrm-solar-optimization.iam.gserviceaccount.com',\n    aud: \"https://oauth2.googleapis.com/token\",\n    target_audience: \"https://victron-solar-optimizer-23511578254.europe-west1.run.app\",\n    iat: Math.floor(Date.now() / 1000),\n    exp: Math.floor(Date.now() / 1000) + 3600\n};\nconst payloadBase64Url = Buffer.from(JSON.stringify(payload)).toString('base64url');\nconst header = Buffer.from(JSON.stringify({ alg: \"RS256\", typ: \"JWT\" })).toString('base64url');\nconst signatureInput = `${header}.${payloadBase64Url}`;\nconst sign = crypto.createSign('RSA-SHA256');\nsign.update(signatureInput);\nconst signature = sign.sign(privateKey, 'base64url');\n\nmsg.payload = {\n    \"grant_type\": \"urn:ietf:params:oauth:grant-type:jwt-bearer\",\n    \"assertion\": `${signatureInput}.${signature}`\n};\n\n// On récupère le SoC actuel sauvegardé pour le passer à la suite\nmsg.currentSoc = flow.get(\"currentSoc\") || 20;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 420,
+        "y": 540,
+        "wires": [
+            [
+                "c71f58b2e40a90ec"
+            ]
+        ]
+    },
+    {
+        "id": "c71f58b2e40a90ec",
+        "type": "http request",
+        "z": "8941ac5257a40e07",
+        "name": "Get Auth Token",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://oauth2.googleapis.com/token",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "Content-Type",
+                "keyValue": "",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            },
+            {
+                "keyType": "other",
+                "keyValue": "grant_type",
+                "valueType": "msg",
+                "valueValue": "payload.grant_type"
+            },
+            {
+                "keyType": "other",
+                "keyValue": "assertion",
+                "valueType": "msg",
+                "valueValue": "payload.assertion"
+            }
+        ],
+        "x": 620,
+        "y": 540,
+        "wires": [
+            [
+                "811a396311416d7c"
+            ]
+        ]
+    },
+    {
+        "id": "811a396311416d7c",
+        "type": "function",
+        "z": "8941ac5257a40e07",
+        "name": "Prepare Go Request",
+        "func": "const token = msg.payload.id_token;\n\nif (!token) {\n    node.error(\"Aucun token reçu de Google !\");\n    return null;\n}\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + token,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    \"currentSoc\": msg.currentSoc\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 540,
+        "wires": [
+            [
+                "41d26e71717e24d4"
+            ]
+        ]
+    },
+    {
+        "id": "41d26e71717e24d4",
+        "type": "http request",
+        "z": "8941ac5257a40e07",
+        "name": "Call Go /optimize",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://victron-solar-optimizer-23511578254.europe-west1.run.app/optimize",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1050,
+        "y": 540,
+        "wires": [
+            [
+                "1519851c411c9246",
+                "6848a0f98b2501f5"
+            ]
+        ]
+    },
+    {
+        "id": "1519851c411c9246",
+        "type": "function",
+        "z": "8941ac5257a40e07",
+        "name": "Route Actions",
+        "func": "const resp = msg.payload;\nlet msgs = [null, null, null, null];\n\n// Clone le message pour préserver l'intégrité (msg._msgid, etc.)\n// Les noeuds Change derrière viendront extraire la bonne donnée\n\nif (resp.minimumSoc !== undefined && resp.minimumSoc !== null) {\n    msgs[0] = RED.util.cloneMessage(msg);\n}\nif (resp.batteryLifeState !== undefined && resp.batteryLifeState !== null) {\n    msgs[1] = RED.util.cloneMessage(msg);\n}\nif (resp.waterHeaterOn !== undefined && resp.waterHeaterOn !== null) {\n    msgs[2] = RED.util.cloneMessage(msg);\n}\nif (resp.telegramMessage) {\n    msgs[3] = RED.util.cloneMessage(msg);\n}\n\nreturn msgs;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1260,
+        "y": 540,
+        "wires": [
+            [
+                "1a8ba7d3ee831c02"
+            ],
+            [
+                "437aa82851675760"
+            ],
+            [
+                "05e89faad6f7cf11"
+            ],
+            [
+                "9b031098ee25c8e2"
+            ]
+        ],
+        "outputLabels": [
+            "Min SoC",
+            "BL State",
+            "Relay",
+            "Telegram"
+        ]
+    },
+    {
+        "id": "1a8ba7d3ee831c02",
+        "type": "change",
+        "z": "8941ac5257a40e07",
+        "name": "Extrait Min SoC",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.minimumSoc",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1480,
+        "y": 440,
+        "wires": [
+            [
+                "f9a780cace06a13c"
+            ]
+        ]
+    },
+    {
+        "id": "437aa82851675760",
+        "type": "change",
+        "z": "8941ac5257a40e07",
+        "name": "Extrait BL State",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.batteryLifeState",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1480,
+        "y": 500,
+        "wires": [
+            [
+                "dd59ddd8ac82a6d2"
+            ]
+        ]
+    },
+    {
+        "id": "05e89faad6f7cf11",
+        "type": "change",
+        "z": "8941ac5257a40e07",
+        "name": "Transform Bool to 1/0",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "msg.payload.waterHeaterOn ? 1 : 0",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1500,
+        "y": 560,
+        "wires": [
+            [
+                "778fc83f1a5785a0"
+            ]
+        ]
+    },
+    {
+        "id": "9b031098ee25c8e2",
+        "type": "change",
+        "z": "8941ac5257a40e07",
+        "name": "Extrait Msg Telegram",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.telegramMessage",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1500,
+        "y": 640,
+        "wires": [
+            [
+                "6a4a7a32984463e4"
+            ]
+        ]
+    },
+    {
+        "id": "f9a780cace06a13c",
+        "type": "victron-output-settings",
+        "z": "8941ac5257a40e07",
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "Venus settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/BatteryLife/MinimumSocLimit",
+            "type": "float",
+            "name": "ESS Minimum SoC (%)"
+        },
+        "name": "Set Min SoC",
+        "onlyChanges": false,
+        "x": 1710,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "dd59ddd8ac82a6d2",
+        "type": "victron-output-settings",
+        "z": "8941ac5257a40e07",
+        "service": "com.victronenergy.settings",
+        "path": "/Settings/CGwacs/BatteryLife/State",
+        "serviceObj": {
+            "service": "com.victronenergy.settings",
+            "name": "Venus settings"
+        },
+        "pathObj": {
+            "path": "/Settings/CGwacs/BatteryLife/State",
+            "type": "enum",
+            "name": "ESS BatteryLife state"
+        },
+        "name": "Set BL State",
+        "onlyChanges": false,
+        "x": 1710,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "778fc83f1a5785a0",
+        "type": "victron-output-relay",
+        "z": "8941ac5257a40e07",
+        "service": "com.victronenergy.system/0",
+        "path": "/Relay/1/State",
+        "serviceObj": {
+            "service": "com.victronenergy.system/0",
+            "name": "Venus device"
+        },
+        "pathObj": {
+            "path": "/Relay/1/State",
+            "type": "enum",
+            "name": "Venus relay 2 state",
+            "enum": {
+                "0": "Open",
+                "1": "Closed"
+            },
+            "mode": "both"
+        },
+        "name": "Set AC OUT 2",
+        "onlyChanges": false,
+        "x": 1710,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "6a4a7a32984463e4",
+        "type": "rbe",
+        "z": "8941ac5257a40e07",
+        "name": "Filter Identical Msg",
+        "func": "eq",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": false,
+        "property": "payload",
+        "topi": "topic",
+        "x": 1730,
+        "y": 640,
+        "wires": [
+            [
+                "d9f52fe230281c3c",
+                "daaf0dd87359b7c5"
+            ]
+        ]
+    },
+    {
+        "id": "d9f52fe230281c3c",
+        "type": "function",
+        "z": "8941ac5257a40e07",
+        "name": "Format Minou",
+        "func": "return {\n    payload: {\n        \"chat_id\": \"7440473083\",\n        \"text\": msg.payload\n    }\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1940,
+        "y": 600,
+        "wires": [
+            [
+                "99f66c9a4330344c"
+            ]
+        ]
+    },
+    {
+        "id": "daaf0dd87359b7c5",
+        "type": "function",
+        "z": "8941ac5257a40e07",
+        "name": "Format Minoute",
+        "func": "return {\n    payload: {\n        \"chat_id\": \"8084402635\",\n        \"text\": msg.payload\n    }\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1940,
+        "y": 680,
+        "wires": [
+            [
+                "99f66c9a4330344c"
+            ]
+        ]
+    },
+    {
+        "id": "99f66c9a4330344c",
+        "type": "http request",
+        "z": "8941ac5257a40e07",
+        "name": "Send to Telegram",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.telegram.org/bot7640395018:AAHjL-GoKiRxeZGLaIuZYTZ_3OI6zYB4ZtU/sendMessage",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "Content-Type",
+                "keyValue": "",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 2150,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6848a0f98b2501f5",
+        "type": "debug",
+        "z": "8941ac5257a40e07",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1260,
+        "y": 400,
+        "wires": []
+    }
+]

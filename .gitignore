@@ -1,0 +1,21 @@
+# Environment variables
+.env
+.env.*
+
+# Go build artifacts
+/victron-optimizer
+*.exe
+*.test
+*.out
+
+# Terraform
+infrastructure/.terraform/
+infrastructure/*.tfvars
+infrastructure/.terraform.lock.hcl
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.swp
